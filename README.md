@@ -4,7 +4,11 @@
 A abertura de unidades físicas, franquias ou pontos de atendimento costuma concentrar capital em praças intuitivas ou historicamente conhecidas, o que eleva o risco de canibalização entre operações e de alocação ineficiente de CAPEX. Este projeto apresenta um protótipo interativo em R/Shiny (v2.0) voltado à expansão comercial B2B e B2C — com recorte inicial de demonstração sobre 18 regiões no eixo Sertãozinho–Ribeirão Preto (SP) — para comparar territórios, ponderar atratividade e selecionar carteiras de entrada sob restrição orçamentária.
 
 ## Demonstração
-[▶ Assistir ao vídeo de demonstração (MP4)](assets/video_geomarketing-territorial-r.mp4)
+[▶ Assistir ao vídeo de demonstração (MP4)]
+
+https://github.com/user-attachments/assets/fb17a7d6-146a-48e2-98ef-a91caf010bb0
+
+
 
 ## Camada analítica
 Na camada analítica, o script parte de uma base sintética reproduzível (`set.seed(2026)`) com variáveis demográficas, socioeconômicas, competitivas e de investimento inicial (`populacao`, `renda_media`, `escolaridade_sup_pct`, `densidade_hab_km2`, `lojas_concorrentes` e `custo_entrada_mil`). Os indicadores de renda, população e escolaridade são normalizados na escala de 0 a 100 por amplitude mínima-máxima, enquanto a saturação é limitada a 100% e o potencial de consumo mensal é estimado como `populacao * renda_media * 0.35` (em R$ milhões). Em tempo de execução, o usuário ajusta os pesos de renda e população (normalizados pela soma reativa), incorpora um termo fixo de escolaridade (`0.15 * idx_educ`) e aplica uma penalidade proporcional à saturação para obter o `score_potencial` (0–100). A priorização de carteira utiliza uma heurística gulosa ordenada por eficiência (`score_potencial / custo_entrada_mil * 100`) dentro de um orçamento configurável entre R$ 500 mil e R$ 3,5 milhões.
